@@ -6,6 +6,14 @@ class OpencodeAT2 < Formula
   homepage "https://github.com/anomalyco/opencode"
   version "2.4.3"
 
+  bottle do
+    root_url "https://github.com/SharkyRawr/homebrew-opencode-v2/releases/download/bottles-2.4.3-46324136960"
+    rebuild 1
+    sha256                               arm64_golden_gate: "aa8b0b46b2e3c221c081d68409a8a46df8d94d5150c1c2b3cce9daba551a5dda"
+    sha256                               arm64_tahoe:       "bcfebcc11e54eb187512ac64f3dc3c016b78a749e94e6764bdd99d1cbabb33a5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7fa7730c2dae9208fd1324a0e908e70126731c1cf8bb065a73044e2ba1cf4aaf"
+  end
+
   depends_on "ripgrep"
 
   on_macos do
