@@ -144,8 +144,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-26
-            tag: arm64_tahoe
+          #- runner: macos-26
+          #  tag: arm64_tahoe
           - runner: xcode-27
             tag: arm64_golden_gate
           - runner: ubuntu-24.04
