@@ -4,37 +4,29 @@
 class OpencodeAT2 < Formula
   desc "The AI coding agent built for the terminal."
   homepage "https://github.com/anomalyco/opencode"
-  version "2.4.3"
-
-  bottle do
-    root_url "https://github.com/SharkyRawr/homebrew-opencode-v2/releases/download/bottles-2.4.3-46324136960"
-    rebuild 1
-    sha256                               arm64_golden_gate: "aa8b0b46b2e3c221c081d68409a8a46df8d94d5150c1c2b3cce9daba551a5dda"
-    sha256                               arm64_tahoe:       "bcfebcc11e54eb187512ac64f3dc3c016b78a749e94e6764bdd99d1cbabb33a5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "7fa7730c2dae9208fd1324a0e908e70126731c1cf8bb065a73044e2ba1cf4aaf"
-  end
+  version "2.4.4"
 
   depends_on "ripgrep"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://opencode.ai/files/bin/2.4.3/opencode-darwin-x64.zip"
-      sha256 "59b31589021b96f6817e04c6e4d0ca5ee929233a39e11aec35f1fb89b8277aac"
+      url "https://opencode.ai/files/bin/2.4.4/opencode-darwin-x64.zip"
+      sha256 "388128cce52ff78f4f28ec72a3d3e99b237c8c474b16bb7e406939d42035644b"
     end
     if Hardware::CPU.arm?
-      url "https://opencode.ai/files/bin/2.4.3/opencode-darwin-arm64.zip"
-      sha256 "81a7abcf4587e2d48ff814206a41ae9ff3937efec155eb4e74d4ba034e678233"
+      url "https://opencode.ai/files/bin/2.4.4/opencode-darwin-arm64.zip"
+      sha256 "c625fe4af6a9351b80f11eecb3932a58484bd3c83dd71dfe4428fbe327317b7b"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
-      sha256 "1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+      url "https://opencode.ai/files/bin/2.4.4/opencode-linux-x64.tar.gz"
+      sha256 "c70a43cb2fbbf9724aaba2c7fa47124f5af434f382083fab01508e08ed51c93c"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
-      sha256 "6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
+      url "https://opencode.ai/files/bin/2.4.4/opencode-linux-arm64.tar.gz"
+      sha256 "dabc62db332545a43a8fa176fefd99294527ddf44d882772a6a9b527430a2e9a"
     end
   end
 
