@@ -165,7 +165,8 @@ jobs:
           git checkout --detach "$REVISION"
           formula=sharkyrawr/opencode-v2/opencode@2
           brew install --build-bottle "$formula"
-          brew bottle --json --root-url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$RELEASE" "$formula"
+          # Each run has its own release URL. Keep the rebuild number stable across retries.
+          brew bottle --no-rebuild --json --root-url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$RELEASE" "$formula"
           jq -e --arg tag "$BOTTLE_TAG" '.[].bottle.tags | has($tag)' ./*.bottle.json
           HOMEBREW_NO_AUTOREMOVE=1 brew uninstall "$formula"
           brew install ./*.bottle*.tar.gz
