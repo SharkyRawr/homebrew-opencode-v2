@@ -71,7 +71,7 @@ jobs:
             exit 1
           fi
 
-          cat > "$FORMULA" <<EOF
+          cat > "$FORMULA.new" <<EOF
           # typed: false
           # frozen_string_literal: true
 
@@ -104,15 +104,11 @@ jobs:
               end
             end
 
-            def install
-              bin.install "opencode"
-            end
-
-            test do
-              assert_match version.to_s, shell_output("#{bin}/opencode --version")
-            end
-          end
           EOF
+          # Keep the HEAD strategy, install method and tests across stable releases.
+          grep -q '^  class DevSnapshot ' "$FORMULA"
+          sed -n '/^  class DevSnapshot /,$p' "$FORMULA" >> "$FORMULA.new"
+          mv "$FORMULA.new" "$FORMULA"
 
           ruby -c "$FORMULA"
 

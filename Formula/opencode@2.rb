@@ -36,11 +36,76 @@ class OpencodeAT2 < Formula
     end
   end
 
+  class DevSnapshot < VCSDownloadStrategy
+    # Track the commit of the published dev binary for brew upgrade --fetch-HEAD.
+    def last_commit
+      JSON.parse((cached_location/"snapshot.json").read).fetch("commit")
+    end
+
+    def fetch_last_commit
+      snapshot.fetch("commit")
+    end
+
+    def stage(&block)
+      resource = archive(JSON.parse((cached_location/"snapshot.json").read))
+      resource.verify_download_integrity(resource.cached_download)
+      resource.downloader.stage(&block)
+    end
+
+    private
+
+    def cache_tag
+      "dev-#{Hardware::CPU.arch}"
+    end
+
+    def repo_valid?
+      (cached_location/"snapshot.json").file?
+    end
+
+    def snapshot
+      return @snapshot if @snapshot
+
+      data = JSON.parse(Utils.safe_popen_read("curl", "-fsSL", "--retry", "3", url))
+      artifact = data.fetch("artifacts").find { |a| a["distribution"] == "opencode" && a["channel"] == "dev" }
+      raise "Missing OpenCode dev snapshot" unless artifact
+
+      metadata = artifact.fetch("metadata")
+      commit = metadata.fetch("github").fetch("sha")
+      release = artifact.fetch("version")
+      raise "Invalid dev snapshot" unless commit.match?(/\A[0-9a-f]{40}\z/) && release.match?(/\A[0-9.]+-dev-\d+\z/)
+
+      arch = Hardware::CPU.arm? ? "arm64" : "x64"
+      file = OS.mac? ? "opencode-darwin-#{arch}.zip" : "opencode-linux-#{arch}.tar.gz"
+      sha256 = metadata.fetch("files").fetch(file).fetch("sha256")
+      raise "Invalid checksum for #{file}" unless sha256.match?(/\A[0-9a-f]{64}\z/)
+
+      @snapshot = { "commit" => commit, "version" => release, "file" => file, "sha256" => sha256 }
+    end
+
+    def archive(info)
+      resource = Resource.new("opencode-dev")
+      resource.url "https://opencode.ai/files/bin/#{info.fetch("version")}/#{info.fetch("file")}"
+      resource.sha256 info.fetch("sha256")
+      resource
+    end
+
+    def clone_repo(timeout: nil)
+      archive(snapshot).fetch(timeout: timeout && timeout - Time.now)
+      cached_location.mkpath
+      (cached_location/"snapshot.json").atomic_write(JSON.generate(snapshot))
+    end
+
+    alias update clone_repo
+  end
+
+  head "https://opencode.ai/update/api/dev/cli", using: DevSnapshot
+
   def install
     bin.install "opencode"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/opencode --version")
+    expected = version.head? ? /\bdev-\d+\z/ : version.to_s
+    assert_match expected, shell_output("#{bin}/opencode --version").strip
   end
 end
