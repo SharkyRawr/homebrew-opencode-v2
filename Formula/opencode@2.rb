@@ -4,35 +4,29 @@
 class OpencodeAT2 < Formula
   desc "The AI coding agent built for the terminal."
   homepage "https://github.com/anomalyco/opencode"
-  version "2.6.4"
-
-  bottle do
-    root_url "https://github.com/SharkyRawr/homebrew-opencode-v2/releases/download/bottles-2.6.4-50287958535"
-    sha256                               arm64_golden_gate: "f5afca46e5463b2bc1eba11eda8bc1b4e7b75210e8c268ce38aeecc27ee0fe14"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1edf2d9daa5531fbb2d7be6d8fcdb3fed8d567dfa332e2d57cd9670e50b36fc7"
-  end
+  version "2.6.5"
 
   depends_on "ripgrep"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://opencode.ai/files/bin/2.6.4/opencode-darwin-x64.zip"
-      sha256 "f96d1a9c8db1c083edcff77414a8ff401449d66f388a817d3492eca99da63a18"
+      url "https://opencode.ai/files/bin/2.6.5/opencode-darwin-x64.zip"
+      sha256 "3f519c538615d02f78118a869d4ab048713056c8f2da3a551ad7073386eabf14"
     end
     if Hardware::CPU.arm?
-      url "https://opencode.ai/files/bin/2.6.4/opencode-darwin-arm64.zip"
-      sha256 "48cf893a28a3df18c03a541a2174dfe35fd0cdb316ceb841544500bcfaafc197"
+      url "https://opencode.ai/files/bin/2.6.5/opencode-darwin-arm64.zip"
+      sha256 "a382e36fb99b01ef514c3320f570344c0ab40afbea54489eee70b8387e485081"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://opencode.ai/files/bin/2.6.4/opencode-linux-x64.tar.gz"
-      sha256 "df2551f1e95cb7f2a2582643303693faf09d0cda16689d5f9f7b1ff380bdd170"
+      url "https://opencode.ai/files/bin/2.6.5/opencode-linux-x64.tar.gz"
+      sha256 "cf5c94301005eb2691aa526a1fb5f2295ad87cea960b8c10af1efa3e0857c668"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://opencode.ai/files/bin/2.6.4/opencode-linux-arm64.tar.gz"
-      sha256 "14416c34a8b777a9f4f1631eb17b6c4d075c0c7b9a715d45eb7782217437af19"
+      url "https://opencode.ai/files/bin/2.6.5/opencode-linux-arm64.tar.gz"
+      sha256 "4e0eff937a94ea45a354ad91b8de361893e339b6dd8ee75551f2f4ced71bcb00"
     end
   end
 
